@@ -61,7 +61,7 @@ async function face() {
   const canvas = document.getElementById("face"), g = canvas.getContext("2d"), board = document.getElementById("board");
   const U = { x: 440, y: 300, w: 560, h: 310, rows: 5, cols: 9 }, L = { x: 440, y: 531, w: 560, h: 429, rows: 9, cols: 6 };
   const frames = new Map();
-  const pose = { brow: 2, look: 4, mouth: 4, jaw: 0, blink: 0 }, goal = { ...pose };
+  const pose = { brow: 2, look: 4, mouth: 6, jaw: 0, blink: 0 }, goal = { ...pose };
   const layer = (o) => Object.assign(document.createElement("canvas"), { width: o.w, height: o.h }).getContext("2d");
   const a = layer(U), b = layer(U), mix = layer(U), c = layer(L), d = layer(L);
   let base = null, waiting = false;
@@ -124,7 +124,7 @@ async function face() {
   }
   const later = () => { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
 
-  let held = false, seen = true, running = false, last = 0;
+  let seen = true, running = false, last = 0;
   function tick(now) {
     const k = 1 - Math.exp(-Math.min(50, now - last) / 90);
     last = now;
@@ -153,19 +153,24 @@ async function face() {
     goal[n] = MAP[n](v);
     if (still.matches) { pose[n] = goal[n]; later(); } else go();
   };
-  const knob = (n, v) => { const i = board.elements[n]; i.value = v; paint(i); set(n, v); };
-  let eyes = true;                                         // the eyes follow the pointer until the Eyes knob is taken
-  board.addEventListener("input", (e) => {
-    held = true;
-    if (e.target.name === "look") eyes = false;
-    set(e.target.name, +e.target.value);
-  });
+  const knob = (n, v) => { const i = board.elements[n]; i.value = v; paint(i); set(n, +i.value); };
+  board.addEventListener("input", (e) => set(e.target.name, +e.target.value));
   board.addEventListener("submit", (e) => e.preventDefault());
-  if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", (e) => {
-    if (!eyes || !seen || still.matches) return;
-    const r = canvas.getBoundingClientRect();
-    knob("look", clamp((e.clientX - (r.left + r.width * .47)) / innerWidth * 2.2, -1, 1));
-  }, { passive: true });
+  // the face moves only from its sliders: over one, it follows the pointer; a click or a drag keeps the
+  // value, and leaving gives back the one that was kept
+  for (const i of board.querySelectorAll("input")) {
+    let kept = i.value, follow = false;
+    const keep = () => { kept = i.value; follow = false; };
+    i.addEventListener("pointerenter", (e) => { follow = e.pointerType === "mouse" && !e.buttons && !still.matches; });
+    i.addEventListener("pointermove", (e) => {
+      if (!follow) return;
+      const r = i.getBoundingClientRect();
+      knob(i.name, +i.min + clamp((e.clientX - r.left - 18) / (r.width - 36)) * (i.max - i.min));
+    });
+    i.addEventListener("pointerdown", keep);
+    i.addEventListener("input", keep);
+    i.addEventListener("pointerleave", () => { if (follow) knob(i.name, kept); follow = false; });
+  }
 
   const picture = canvas.parentElement.querySelector("img");
   await picture.decode();
@@ -185,10 +190,6 @@ async function face() {
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   later();
-  if (still.matches) return;
-  // once, on arrival: the knobs move on their own, then leave the face to the visitor
-  const show = [[200, "brow", .8], [350, "mouth", .8], [500, "jaw", .32], [1900, "brow", .25], [2000, "jaw", 0], [2100, "mouth", .55]];
-  for (const [t, n, v] of show) setTimeout(() => { if (!held) knob(n, v); }, t);
 }
 face().catch(() => {});                                     // without its frames, the picture stays
 
