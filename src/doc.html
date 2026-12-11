@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head}}
+<script src="{{root}}assets/docs.js" type="module"></script>
+<noscript><style>.search { display: none; }</style></noscript>
+</head>
+<body class="docs">
+{{header}}
+<div class="doc-grid">
+  <nav class="side" aria-label="Guide">
+    <div class="search" role="search" data-base="{{docs}}">
+      <label for="q">Search the guide</label>
+      <input id="q" type="search" autocomplete="off">
+      <ul id="hits" aria-live="polite"></ul>
+    </div>
+    <details class="menu" open><summary>All guide pages</summary>
+    <ul>
+{{nav}}
+    </ul></details>
+  </nav>
+  <main id="main" class="prose">
+{{content}}
+    <nav class="pager" aria-label="Previous and next">{{prev}}{{following}}</nav>
+    <p class="source">This page describes release {{version}}. <a href="{{source}}">See its source on GitHub</a></p>
+  </main>
+</div>
+{{footer}}
+<dialog class="viewer" id="viewer" aria-labelledby="caption"><button type="button">Close</button><div><img alt=""></div><p id="caption"></p></dialog>
+</body>
+</html>

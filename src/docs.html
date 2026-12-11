@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{head}}
+<script src="{{root}}assets/docs.js" type="module"></script>
+<noscript><style>.search { display: none; }</style></noscript>
+</head>
+<body class="docs">
+{{header}}
+<main id="main" class="hub">
+  <h1>Documentation</h1>
+  <p class="lead">The guide for release {{version}}. Each page opens with where to find the tool, then numbered steps, then what to do when something goes wrong.</p>
+  <div class="search" role="search" data-base="./">
+    <label for="q">Search the guide</label>
+    <input id="q" type="search" autocomplete="off" placeholder="Combine Skeletons, wrinkle maps, an error message">
+    <ul id="hits" aria-live="polite"></ul>
+  </div>
+
+  <h2>Your first round trip</h2>
+  <ol class="path">
+    <li><a href="getting-started/#install">Install the add-on</a> in Blender 4.2 or newer.</li>
+    <li><a href="getting-started/#before-you-start">Export a MetaHuman</a> from MetaHuman Creator with Export to DCC. Keep one folder per character.</li>
+    <li><a href="character-assembler/#build-a-character-step-by-step">Assemble the character</a> with Combine Skeletons turned on. With it off, the export leaves out the head DNA and the face animation.</li>
+    <li><strong>Save your .blend file</strong> before you edit. Expression and pose edits are written to a working copy of the DNA beside it.</li>
+    <li>Edit: <a href="face-rig/">animate the face</a>, <a href="expression-poses/">sculpt an expression</a>, or <a href="pose-editor/">fix a joint</a>.</li>
+    <li><a href="export-to-unreal/#export-step-by-step">Export to Unreal</a>, then <a href="export-to-unreal/#in-unreal">import the files there</a>. If you baked the face animation, un-bake it first.</li>
+  </ol>
+
+  <h2>Every tool</h2>
+  <div class="tools">
+{{tools}}
+  </div>
+
+  <h2>Something went wrong</h2>
+  <p>Find the message or the symptom under the tool you were using.</p>
+  <div class="fixes">
+{{fixes}}
+  </div>
+
+  <h2>About the project</h2>
+  <p>MetaHuman for Blender is an independent project, free under the GPL-3.0-or-later. It has no affiliation with Epic Games or the Blender Foundation. It is also unrelated to Poly Hammer and its Character DNA add-on, which is a separate product with its own support.</p>
+  <p>Found a bug? Open <strong>MetaHuman, About</strong> in Blender, click <strong>Copy Details</strong>, and paste the result into a <a href="{{repo}}/issues">new issue on GitHub</a>.</p>
+</main>
+{{footer}}
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<!-- The sharing picture, 1200 x 630. From the repository's root, after a build:
+     chrome --headless --allow-file-access-from-files --window-size=1200,630 --screenshot=social.png tools/social.html -->
+<style>
+@font-face { font-family: M; src: url(../dist/assets/mona-sans.woff2); font-weight: 200 900; font-stretch: 75% 125%; }
+body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: linear-gradient(100deg, #dfe5db, #cbd4c6); color: #10382d; font-family: M; }
+div { position: absolute; }
+h1 { position: absolute; left: 64px; top: 84px; margin: 0; width: 520px; font: 800 64px/.98 M; font-stretch: 125%; letter-spacing: -.025em; }
+p { position: absolute; left: 64px; bottom: 60px; margin: 0; width: 400px; font: 500 28px/1.35 M; }
+img { position: absolute; }
+b { position: absolute; left: 946px; width: 200px; height: 58px; box-sizing: border-box; padding: 12px 18px; border-radius: 14px; font: 600 17px/1 M; background: rgb(255 255 255 / .6); }
+b::before { content: ""; position: absolute; left: 18px; right: 18px; bottom: 14px; height: 3px; background: linear-gradient(90deg, #10382d33 50%, #10382d 50%, #10382d var(--x), #10382d33 var(--x)); }
+b::after { content: ""; position: absolute; left: calc(18px + (100% - 36px) * var(--k) - 7px); bottom: 8.5px; width: 14px; height: 14px; border-radius: 50%; background: #10382d; }
+</style>
+<div style="left:430px;top:0;width:680px;height:630px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 78%,transparent 98%)">
+  <img src="../src/img/hero/base.webp" style="left:0;top:-30px;width:700px">
+  <img src="../src/img/hero/l_7_0.webp" style="left:220px;top:235.5px;width:280px">
+  <img src="../src/img/hero/u_3_3.webp" style="left:220px;top:120px;width:280px;-webkit-mask-image:linear-gradient(#000 76%,transparent 98%)">
+</div>
+<b style="top:160px;--x:75%;--k:.75">Brows</b><b style="top:230px;--x:60%;--k:.6">Eyes</b><b style="top:310px;--x:88%;--k:.88">Mouth</b>
+<h1>Your MetaHumans, alive in Blender</h1>
+<p>Free and open source Blender add-on. Unofficial, GPL-3.0.</p>

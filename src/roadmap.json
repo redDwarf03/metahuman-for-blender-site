@@ -1,0 +1,69 @@
+{
+  "checked": "1.0.9",
+  "doing": [
+    {
+      "name": "Push Out",
+      "what": "Move a garment back above the skin where it goes under.",
+      "url": "https://github.com/kvriel/MetaHumanForBlender/pull/66"
+    }
+  ],
+  "planned": [
+    {
+      "name": "Neutral From Mesh, any topology",
+      "what": "Start from a head that doesn't share the MetaHuman topology.",
+      "url": "https://github.com/kvriel/MetaHumanForBlender/issues/44"
+    },
+    {
+      "name": "Neckline",
+      "what": "Reshape the neck with the body following.",
+      "url": "https://github.com/kvriel/MetaHumanForBlender/issues/41"
+    },
+    {
+      "name": "Body joints and lower LODs",
+      "what": "Match the joints and carry edits to lower levels of detail on the body, as on the face.",
+      "url": "https://github.com/kvriel/MetaHumanForBlender/issues/35"
+    }
+  ],
+  "ideas": [
+    {
+      "name": "One-Click Unreal Sync",
+      "what": "Send a character straight to the Unreal project you have open."
+    },
+    {
+      "name": "Keep My Edits",
+      "what": "Put your Blender work back onto a new export of the same MetaHuman."
+    },
+    {
+      "name": "Expression Transfer",
+      "what": "Copy all your sculpted expressions to another MetaHuman in one go."
+    },
+    {
+      "name": "Mirror Expression",
+      "what": "Copy a sculpt to the other side of the face."
+    },
+    {
+      "name": "Edit Layers",
+      "what": "Switch off, fade or remove any sculpt later."
+    },
+    {
+      "name": "Wrinkle Map Baker",
+      "what": "Sculpt wrinkles that show up in Unreal."
+    },
+    {
+      "name": "Clothing Correctives",
+      "what": "Fix how clothes look when the body bends."
+    },
+    {
+      "name": "Garment Refit",
+      "what": "Fit a garment made for one MetaHuman body onto another."
+    },
+    {
+      "name": "Extra Bones",
+      "what": "Add ears, horns or a tail."
+    },
+    {
+      "name": "Animation Round Trip",
+      "what": "Fix Unreal animation in Blender and send it back."
+    }
+  ]
+}

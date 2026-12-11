@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.cache/
+# the original renders, captures and illustrations, and the scripts that made them
+.sources/
