@@ -2,6 +2,7 @@ import { viewer } from "./viewer.js";
 viewer();
 
 document.documentElement.classList.add("live");            // the styles that need this script
+if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });     // they change the height above
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 still.addEventListener("change", () => location.reload());
 const narrow = matchMedia("(max-width: 900px)");
